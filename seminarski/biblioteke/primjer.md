@@ -8,3 +8,5 @@ Izvor: shapely.readthedocs.io
 - ne poznaje koordinatne sisteme: bafer od 5000 u stepenima nema smisla
 - ne zna za atribute (naziv opštine), za to služi GeoPandas
 Naišao sam na to: ... (dopuni iz dnevnika)
+
+Ne treba cijeli odgovor, dovoljne su tačke i kratke rečenice, jer ih kasnije pretvarate u pasus.

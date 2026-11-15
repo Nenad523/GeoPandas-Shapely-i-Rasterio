@@ -2,25 +2,25 @@
 > Ispod svake bilješke stavim link izvora i prepišem ga u izvori.md.
 > Isječak koda ide samo ako sam ga sam pokrenuo. Prazno mjesto dopunim iz dokumentacije prije PDF-a.
 
-# Shapely
+# GeoPandas
 
 ## 1. Čemu služi i koje probleme rješava
-(Podsjetnik: sa čim radi i šta bi bilo teško bez nje)
+(Podsjetnik: šta dodaje običnoj tabeli i zašto je to korisno)
 
 ## 2. Glavne karakteristike
-(Podsjetnik: na čemu je zasnovana, radi li sa jednim oblikom ili sa tabelom, poznaje li koordinatne sisteme i atribute)
+(Podsjetnik: osnovne strukture podataka, kolona sa geometrijama, rad sa koordinatnim sistemima)
 
 ## 3. Najvažnije mogućnosti (4 do 5, uz kratak isječak)
-(Podsjetnik: tipovi geometrija, bafer, presjek/unija/razlika, provjere odnosa, provjera valjanosti geometrije)
+(Podsjetnik: učitavanje fajlova, promjena koordinatnog sistema, prostorni upiti i spajanja, crtanje karata)
 
 ## 4. Formati i tipovi podataka
-(Podsjetnik: tekstualni i binarni zapis geometrija, veza sa GeoJSON-om)
+(Podsjetnik: koje vektorske formate čita i piše)
 
 ## 5. Prednosti i ograničenja
-(Podsjetnik: šta je jednostavno, a šta ne zna. Dopuni iz dnevnika.)
+(Podsjetnik: šta je jednostavno, šta je sa velikim skupovima podataka. Dopuni iz dnevnika.)
 
 ## 6. Odnos prema drugim bibliotekama
-(Podsjetnik: ko koristi Shapely i kako se njegovi oblici predaju drugima)
+(Podsjetnik: na kojim bibliotekama je izgrađena i koje koristi za učitavanje i crtanje)
 
 ## Izvori
 -

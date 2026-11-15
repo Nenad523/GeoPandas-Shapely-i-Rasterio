@@ -1,0 +1,26 @@
+> Pravila: pišem svojim riječima, u kratkim tačkama. Pišem dok radim, ne unaprijed.
+> Ispod svake bilješke stavim link izvora i prepišem ga u izvori.md.
+> Isječak koda ide samo ako sam ga sam pokrenuo. Prazno mjesto dopunim iz dokumentacije prije PDF-a.
+
+# Shapely
+
+## 1. Čemu služi i koje probleme rješava
+(Podsjetnik: sa čim radi i šta bi bilo teško bez nje)
+
+## 2. Glavne karakteristike
+(Podsjetnik: na čemu je zasnovana, radi li sa jednim oblikom ili sa tabelom, poznaje li koordinatne sisteme i atribute)
+
+## 3. Najvažnije mogućnosti (4 do 5, uz kratak isječak)
+(Podsjetnik: tipovi geometrija, bafer, presjek/unija/razlika, provjere odnosa, provjera valjanosti geometrije)
+
+## 4. Formati i tipovi podataka
+(Podsjetnik: tekstualni i binarni zapis geometrija, veza sa GeoJSON-om)
+
+## 5. Prednosti i ograničenja
+(Podsjetnik: šta je jednostavno, a šta ne zna. Dopuni iz dnevnika.)
+
+## 6. Odnos prema drugim bibliotekama
+(Podsjetnik: ko koristi Shapely i kako se njegovi oblici predaju drugima)
+
+## Izvori
+-

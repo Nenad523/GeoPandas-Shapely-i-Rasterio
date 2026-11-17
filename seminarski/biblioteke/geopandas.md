@@ -24,3 +24,25 @@
 
 ## Izvori
 -
+
+____________________________________________________________________________________________________
+
+## 2. Glavne karakteristike
+- GeoDataFrame je tabela sa kolonom `geometry` u kojoj su oblici; GeoSeries je samo ta kolona, uz koordinatni sistem.
+
+## 3. Najvažnije mogućnosti
+- `read_file`: učitavanje granica u tabelu (23 reda, kolona `shapeName`).
+- `.crs`, `.total_bounds`: koordinatni sistem i okvir svih oblika zajedno.
+- `.to_crs`: prebacivanje u drugi sistem (stepeni u metre).
+- `.intersection` i `.area`: presjek svih oblika odjednom i površina.
+
+## 4. Formati i tipovi podataka
+- Učitao sam GeoJSON; oblici su Polygon i MultiPolygon.
+
+## 5. Prednosti i ograničenja
+- Površinu ne računati u stepenima, nego u metarskom sistemu (EPSG:32634).
+
+## 6. Odnos prema drugim bibliotekama
+- Oblike u tabeli čuva kao Shapely oblike; sa `box` iz Shapely-ja može da se presiječe cijela tabela odjednom.
+
+____________________________________________________________________________________________________

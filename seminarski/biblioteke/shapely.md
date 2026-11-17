@@ -24,3 +24,20 @@
 
 ## Izvori
 -
+
+__________________________________________________________________________________________________________
+
+## 2. Glavne karakteristike
+- Pojedinačni oblik ne zna svoj koordinatni sistem; to dodaje tek GeoSeries ili GeoDataFrame.
+
+## 3. Najvažnije mogućnosti
+- `box(lijevo, dolje, desno, gore)`: pravougaonik iz četiri broja (pravio sam okvir rastera).
+- `intersection`: dio koji dva oblika dijele.
+
+## 4. Formati i tipovi podataka
+- Tipovi oblika: Polygon (jedan komad) i MultiPolygon (više odvojenih komada, npr. Herceg Novi).
+
+## 5. Prednosti i ograničenja
+- Radi samo ravan račun nad brojevima koordinata. Zato presjek sa ivicom rastera treba raditi u stepenima, gdje je ivica prava linija.
+
+__________________________________________________________________________________________________________

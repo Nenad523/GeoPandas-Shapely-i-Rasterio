@@ -19,3 +19,74 @@
 - Zapisi bez odredišta. Ako ne znate gdje bi ušlo u rad, vjerovatno vam ne treba.
 
 __________________________________________________________________________________________________________________________
+
+## 16.11.
+
+- **Urađeno:** Instaliran Miniforge (dolazi sa condom) za pravljenje okruženja u koje se instaliraju tražene biblioteke. Instalacija je rađena na Linuxu (Pop!_OS).
+- **Problem i rješenje:** Na probleme nisam naišao, instalacija je samo trajala malo duže (oko _15_ minuta).
+- **Naučeno:** Biblioteke se instaliraju u izolovano conda okruženje, a kod pišem normalno u VS Code-u. Kad pokrenem ćeliju, kod se šalje u okruženje, tamo izvršava, a rezultat se vraća nazad. Razlog za conda-u je što instalacija ovih biblioteka preko pip-a, naročito na Windowsu, zna praviti probleme, jer zavise od GDAL-a. (conda create..., conda activate..., conda install...)
+- **Za rad:** 2.3 Rasterio, instalacija i zavisnost od GDAL-a (ograničenja); 1.3 Python u GIS-u (kako kod i okruženje rade zajedno)
+
+## 16.11. (druga sesija)
+
+- **Urađeno:** U `analiza.ipynb` izabran kernel `gis` i pokrenuta ćelija sa uvozima. Verzije: GeoPandas _1.2.0_, Rasterio _1.5.2_.
+- **Problem i rješenje:** Nije bilo problema.
+- **Naučeno:** Kernel je most između VS Code-a i okruženja: u njemu biram okruženje `gis` koje sam prethodno napravio, pa se kod iz notebook-a izvršava tamo.
+- **Za rad:** 1.3 Python u GIS-u (kako kod i okruženje rade zajedno)
+
+## 16.11. (treća sesija)
+
+- **Urađeno:** Preuzeta WorldCover 2021 (v200) pločica N42E018 (raster zemljišta) preko `wget`. Veličina fajla (92152214 bajtova) poklapa se sa veličinom koju je prije skidanja prijavio server, pa je preuzet cio.
+- **Problem i rješenje:** Cijeli sloj Map je oko 120 GB i ne bi stao na disk, pa sam umjesto toga odlučio da skinem samo jednu pločicu koja treba da pokriva Crnu Goru (oko 92 MB). Da li pokriva cijelu zemlju, tek treba provjeriti (jug može tražiti drugu pločicu).
+- **Naučeno:** Karta svijeta je podijeljena na pločice od 3x3 stepena, a naziv (N42E018) označava donji lijevi ugao pločice. Veličinu fajla i postojanje mogu provjeriti prije skidanja preko zaglavlja (`curl -sI`).
+- **Za rad:** 3.1 Primjer: problem i podaci
+
+## 16.11. (četvrta sesija)
+
+- **Urađeno:** Preuzete granice opština sa geoBoundaries (Montenegro, ADM1, godina 2017, izvor OpenStreetMap/Wambacher, licenca CC BY 4.0). Preuzet je ZIP sa više fajlova, a ja sam za učitavanje izabrao punu verziju `geoBoundaries-MNE-ADM1.geojson` (ne pojednostavljenu). Učitao sam ga u GeoPandas (`gpd.read_file`) i ispisao broj poligona, koordinatni sistem i nazive kolona. Uporedio sam okvir granica (`total_bounds`) sa okvirom rastera (`src.bounds`).
+- **Problem i rješenje:** Fajl ima 23 opštine, a danas ih ima 25. Na spisku nema Tuzi i Zete (pretpostavka: uključene su u opštinu Podgorica, još nije provjereno). Okvir granica ima donju ivicu na 41,85°, a raster počinje od 42,0°, pa uzak južni pojas zemlje nije pokriven ovom pločicom. Još nije izmjereno koliko je koja opština pogođena, a to radim u sljedećem koraku.
+- **Naučeno:** GeoDataFrame je tabela u kojoj svaki red ima oblik (kolona `geometry`). `total_bounds` daje okvir svih oblika zajedno, pa se može uporediti sa okvirom rastera. U podacima su neki oblici POLYGON, a neki MULTIPOLYGON (opština sastavljena od više odvojenih komada). Imena opština imaju nastavak "Municipality", pa se Podgorica traži po dijelu imena.
+- **Za rad:** 2.2 GeoPandas (GeoDataFrame, učitavanje); 3.1 Primjer: problem i podaci (23 opštine, godina podataka, pokrivenost rastera); 4.2 Zaključak (ograničenja podataka: stare granice, bez Tuzi i Zete, jug izvan pločice)
+
+## 17.11. (prva sesija)
+
+- **Urađeno:** Izmjerio sam koliki dio svake opštine leži unutar preuzetog rastera (pločica N42E018). Oblik okvira rastera pravim iz `src.bounds` (`box`), presijecam ga sa opštinama u stepenima (`intersection`), pa presjek i cijele opštine prebacujem u EPSG:32634 i dijelim površine.
+- **Problem i rješenje:** Jedna pločica ne pokriva cijelu zemlju. Rezultat: Ulcinj 22,9% unutar rastera, Bar 94,5%, a preostalih 21 opština 100,0%. Odlučio sam da skinem i pločicu N39E018 (39° do 42° sjeverno) i spojim je sa prvom. Prva verzija ćelije je presjek radila u metrima i dala netačne procente, pa sam redoslijed ispravio: presjek u stepenima, pa tek onda površina u metrima.
+- **Naučeno:** Mreža pločica je fiksna, a ivica na 42° prolazi kroz Crnu Goru, pa ni jedna pločica ne pokriva cijelu zemlju. Pretpostavka (još nije isprobano): kad opština samo djelimično leži u rasteru, Rasterio bi mogao izračunati udjele samo na onom dijelu bez upozorenja, što je tiha greška. Zato se pokrivenost provjerava prije računanja. Površina se ne računa u stepenima nego u metarskom sistemu. Pravougaonik koji je ivica rastera treba sjeći u stepenima, jer se pri prebacivanju u metre njegove ivice pomjere.
+- **Za rad:** 2.3 Rasterio (ograničenje: pločice i pokrivenost); 1.2 Koordinatni sistemi (zašto se površina računa u metrima, a presjek u stepenima); 3.1 Primjer: problem i podaci (potrebne dvije pločice); 4.2 Zaključak (ograničenja podataka)
+
+## 17.22. (druga sesija)
+
+- **Urađeno:** Preuzeo sam drugu pločicu N39E018 (60148624 bajtova, veličina se poklapa sa onom koju je prijavio server). Spojio sam obje pločice funkcijom `merge`, uz okvir 18,35 / 41,80 / 20,45 / 43,65, da u memoriju ne učitavam cijele pločice. Rezultat je niz oblika (1, 22200, 25200), sačuvan kao `podaci/obradjeno/worldcover_crna_gora.tif`. Otvorio sam ga i provjerio okvir, veličinu i NoData (0).
+- **Problem i rješenje:** Nova provjera pokrivenosti daje 100% za sve opštine, uključujući Ulcinj i Bar. Okvir sam birao tako da brojevi padaju na mrežu ćelija, da se ćelije pri izrezivanju ne pomjere.
+- **Naučeno:** `merge` vraća dvije stvari: niz brojeva (`mozaik`) i `transform` (gdje je gornji lijevi ugao i koliko je velika ćelija). Ćelije se iz fajla čitaju tek u `merge`, a ne pri `rasterio.open`. Prvi broj u obliku niza je broj traka. Za pisanje novog rastera treba profil (opis rastera), koji se uzme od postojećeg i prepravi.
+- **Za rad:** 2.3 Rasterio (spajanje, profil, transform, traka); 3.1 Primjer: problem i podaci (dvije pločice)
+
+## 17.11. (treća sesija)
+
+- **Urađeno:** Provjerio sam ispravnost oblika granica i izračunao površine opština. Ispravnost sam provjerio sa `is_valid.all()`, tipove oblika sa `geom_type.value_counts()`, a površine sam računao nakon prebacivanja u EPSG:32634 (metarski sistem) i dijeljenja sa 1e6 da dobijem km².
+- **Problem i rješenje:** Nije bilo problema. Svih 23 oblika su ispravna (`True`). Ima 22 Polygon i 1 MultiPolygon (po ranijem ispisu to je Herceg Novi, ali to je zaključak, nisam ga posebno provjerio). Zbir površina je 13 882 km², što je malo više od oko 13 800 km² koliko pamtim za Crnu Goru. Zvaničnu brojku još treba provjeriti iz izvora. Najveće opštine: Nikšić 2022, Podgorica 1465, Pljevlja 1369, Bijelo Polje 955, Cetinje 915 (km²). Podgorica je u ovim podacima veća od današnje opštine, jer obuhvata i Tuzi i Zetu.
+- **Naučeno:** Oblik može biti neispravan (npr. granica siječe samu sebe), a biblioteke to ne prijavljuju same, pa se ispravnost provjerava prije isjecanja. Površina se računa u metarskom sistemu, a ne u stepenima. Zbir površina je brza kontrola da ništa nije izgubljeno ili udvostručeno. 
+- **Za rad:** 2.1 Shapely (valjanost oblika, Polygon i MultiPolygon); 2.2 GeoPandas (`to_crs`, `.area`); 1.2 Koordinatni sistemi (zašto se površina računa u metrima); 3.1 Primjer: problem i podaci (provjera podataka)
+
+## 17.11. (četvrta sesija)
+
+- **Urađeno:** Prošao sam teoriju o koordinatnim sistemima: zašto se površina ne računa u stepenima, šta su geografska širina i dužina, šta čuvaju projekcije i zašto rez rastera treba da ide po liniji mreže ćelija.
+- **Problem i rješenje:** Nije mi bilo jasno kako stepen može biti metar. Razjašnjeno: stepen je ugao, a ne dužina, pa koliko metara na tlu odgovara jednom stepenu zavisi od mjesta. Takođe, "10 m" ćelija rastera je približna oznaka, jer je raster u stepenima.
+- **Naučeno:** Širina i dužina su uglovi mjereni iz centra Zemlje. Stepen širine je svuda oko 111 km, a stepen dužine se skraćuje prema polu (kod nas oko 81 km, moj račun). Nijedna ravna karta ne čuva sve: UTM čuva oblike i ima vrlo malo iskrivljenje površina u svojoj zoni, a Web Mercator jako razvlači površine daleko od ekvatora (kod nas oko 1,9 puta, moj račun). Rez rastera treba da ide po liniji mreže, inače se ćelije pomjere, a ništa se ne prijavi.
+- **Za rad:** 1.2 Koordinatni sistemi; 2.3 Rasterio (ćelija nije 10 x 10 m, rez po mreži); 3.1 Primjer: problem i podaci
+
+## 17.11. (peta sesija)
+
+- **Urađeno:** Provjerio sam da su granice i raster u istom koordinatnom sistemu (`opstine.crs == src.crs` je `True`) i napravio `opstine_r` sa `to_crs(src.crs)`.
+- **Problem i rješenje:** Kod mene problema nije bilo, jer su i granice i raster u EPSG:4326. Ipak sam provjerio šta bi se desilo da nisu. Na probnom obliku koji je bio u metrima (prva tačka 335 142 i 4 685 023 u EPSG:32634, a to je mjesto sa koordinatama 19,0 i 42,3 u stepenima) raster je izbacio grešku `ValueError: Input shapes do not overlap raster`, jer su ti brojevi daleko van okvira rastera (stepeni, od 18,35 do 20,45 i od 41,8 do 43,65). Isto mjesto na Zemlji zapisano je različitim brojevima, pa se oblik i raster ne mogu preklopiti.
+- **Naučeno:** Oblik i raster moraju biti u istom koordinatnom sistemu prije isjecanja. Koordinatni sistem se može ispisati kao kratka oznaka (EPSG:4326) ili kao dugi opis (WKT). Treba provjeriti i da je isti model Zemlje (datum), npr. WGS 84. Pretpostavka (nisam provjerio): ako su oba u stepenima, ali u različitim datumima, nema greške, nego se oblik pomjeri za manju razdaljinu.
+- **Za rad:** 1.2 Koordinatni sistemi; 2.2 GeoPandas (`to_crs`); 2.3 Rasterio (greška pri isjecanju); 3.3 Primjer: koraci
+
+## 17.11. (šesta sesija)
+
+- **Urađeno:** Završio sam minimalnu teoriju 1.1 (geoprostorni podaci, vektor i raster) i 1.2 (koordinatni sistemi) u `teorija.md`. Prošao sam širinu i dužinu kao uglove iz centra Zemlje, projektovane koordinate (x, y), UTM zone i razliku između vektora i rastera.
+- **Problem i rješenje:** Nije mi bilo jasno kako stepen može biti dužina, zašto se jedan stepen dužine skraćuje prema polu i zašto zone postoje. Razjašnjeno: stepen je ugao, a dužina luka zavisi od veličine kruga po kojem se mjeri (paralele se smanjuju prema polu), a ravna karta se podudara sa loptom samo uz jednu liniju, pa se svijet dijeli na uske zone.
+- **Naučeno:** Širina je sjever-jug, a dužina istok-zapad, a meridijan je linija od pola do pola. U projektovanom sistemu x je istok, a y sjever u metrima. Metri se koriste za račun jer je metar stalna jedinica, a stepen dužine nije. UTM dijeli svijet na 60 zona širine 6°, a Crna Gora je u zoni 34 (od 18° do 24° istočno, središnji meridijan 21°). Vektor opisuje oblike preko koordinata, a raster je mreža ćelija sa jednom vrijednošću po ćeliji. Moji podaci: granice opština su vektor, WorldCover je raster.
+- **Za rad:** 1.1 Geoprostorni podaci, vektor i raster; 1.2 Koordinatni sistemi; 3.1 Primjer: problem i podaci
+__________________________________________________________________________________________________________________________

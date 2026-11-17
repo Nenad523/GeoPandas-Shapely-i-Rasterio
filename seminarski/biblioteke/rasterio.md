@@ -25,3 +25,22 @@
 
 ## Izvori
 -
+
+_________________________________________________________________________________________________
+
+## 2. Glavne karakteristike
+- Raster zna svoj koordinatni sistem i okvir (`src.crs`, `src.bounds`), pa se zna gdje leži na Zemlji.
+- Otvaranje (`rasterio.open`) ne učitava sve ćelije u memoriju, nego daje objekat preko kojeg se kasnije čitaju dijelovi.
+
+## 3. Najvažnije mogućnosti
+- Otvaranje rastera i čitanje svojstava: `crs`, `res`, `bounds`, `width`, `height`, `nodata`.
+
+## 4. Formati i tipovi podataka
+- Otvorio sam GeoTIFF (WorldCover pločica, 36000 x 36000 ćelija, 92152214 bajtova).
+
+## 5. Prednosti i ograničenja
+- Rezolucija je data u stepenima (8,33e-05), pa ćelija nije 10 x 10 m. Na ovoj širini je oko 6,8 x 9,3 m (moj račun).
+- Jedna pločica ne pokriva cijelu zemlju (Ulcinj 22,9%, Bar 94,5%), pa pokrivenost treba provjeriti prije računanja.
+- Instalacija zavisi od GDAL-a, pa je conda sigurniji izbor.
+
+_________________________________________________________________________________________________

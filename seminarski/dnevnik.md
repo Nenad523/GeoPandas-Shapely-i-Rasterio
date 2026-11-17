@@ -85,7 +85,7 @@ ________________________________________________________________________________
 
 ## 17.11. (šesta sesija)
 
-- **Urađeno:** Završio sam minimalnu teoriju 1.1 (geoprostorni podaci, vektor i raster) i 1.2 (koordinatni sistemi) u `teorija.md`. Prošao sam širinu i dužinu kao uglove iz centra Zemlje, projektovane koordinate (x, y), UTM zone i razliku između vektora i rastera.
+- **Urađeno:** Završio sam minimalnu teoriju 1.1 (geoprostorni podaci, vektor i raster) i 1.2 (koordinatni sistemi) u `teorija.md`. Prošao sam širinu i dužinu kao uglove iz centra Zemlje, projektovane koordinate (x, y), UTM zone i razliku između vektora i rastera. Takodje dodat i rjecnik koji predstavlja klase pokrvivenosti zemljimsta i njihove oznake.
 - **Problem i rješenje:** Nije mi bilo jasno kako stepen može biti dužina, zašto se jedan stepen dužine skraćuje prema polu i zašto zone postoje. Razjašnjeno: stepen je ugao, a dužina luka zavisi od veličine kruga po kojem se mjeri (paralele se smanjuju prema polu), a ravna karta se podudara sa loptom samo uz jednu liniju, pa se svijet dijeli na uske zone.
 - **Naučeno:** Širina je sjever-jug, a dužina istok-zapad, a meridijan je linija od pola do pola. U projektovanom sistemu x je istok, a y sjever u metrima. Metri se koriste za račun jer je metar stalna jedinica, a stepen dužine nije. UTM dijeli svijet na 60 zona širine 6°, a Crna Gora je u zoni 34 (od 18° do 24° istočno, središnji meridijan 21°). Vektor opisuje oblike preko koordinata, a raster je mreža ćelija sa jednom vrijednošću po ćeliji. Moji podaci: granice opština su vektor, WorldCover je raster.
 - **Za rad:** 1.1 Geoprostorni podaci, vektor i raster; 1.2 Koordinatni sistemi; 3.1 Primjer: problem i podaci

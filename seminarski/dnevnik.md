@@ -114,7 +114,7 @@ ________________________________________________________________________________
 
 ## 19.11. (druga sesija)
 
-**Urađeno (dopuna)**
+**Urađeno**
 - Pokrenut korak 5a (Tivat): isječak oblika (1, 1380, 1452), 2.003.760 ćelija, od toga 1.336.103 sa šifrom 0 (izvan poligona)
 - Provjera: površina poligona 42,40 km², ćelije sa podacima oko 42,06 km² (razlika manja od 1%)
 - Napisana funkcija `udjeli(geometrija)`: isječe raster, izbaci šifru 0, vrati procente po klasama
@@ -132,3 +132,40 @@ ________________________________________________________________________________
 **Za rad**
 - Ograničenje za PDF: udjeli su računati od kopnene površine opštine (granice 2017, bez mora)
 - Sljedeće: 5c, petlja kroz 23 opštine
+
+## 19.11. (treca sesija)
+
+**Urađeno**
+- Korak 5c: petlja kroz svih 23 opštine pomoću `udjeli()`, rezultati skupljeni u `tabela`
+- Oblik tabele: (23, 10), dakle 23 opštine i 10 klasa (šifre 10, 20, 30, 40, 50, 60, 70, 80, 90, 100)
+- Provjera: zbir udjela je 100 u svakoj opštini (`np.allclose(tabela.sum(axis=1), 100)` dalo `True`)
+- Klase 70 (snijeg i led) i 100 (mahovina i lišajevi) pojavljuju se u nekim opštinama, a u Tivtu ne. Tek treba provjeriti u kojima i koliko.
+
+**Naučeno**
+- `pd.DataFrame(rezultati).T`: iz rječnika Series-a nastaju kolone po opštinama, a `.T` okreće tabelu da opštine budu redovi
+- `.fillna(0)` upisuje 0 gdje opština nema neku klasu
+- `sum(axis=1)` sabira po redu (po opštini), a `sum(axis=0)` po koloni
+- `np.allclose(a, 100)` provjerava jednakost brojeva uz toleranciju na zaokruživanje
+
+**Za rad**
+- Korak 6: `rename(columns=NAZIVI)`, tabela, provjera klasa 70 i 100, karta
+
+## 19.11. (cetvrta sesija)
+
+**Urađeno**
+- Korak 6: `rename(columns=NAZIVI)` na tabeli udjela (23 opštine × 10 klasa)
+- Karta udjela izgrađenog po opštinama, sačuvana u `slike/karta_izgradjeno_opstine.png`
+- Najveći udio izgrađenog: Tivat 9,2%, Budva 5,3%; Podgorica 2,5%
+- Klase 70 i 100 su zanemarljive (najviše Žabljak: 0,002% i 0,010%)
+
+**Naučeno**
+- `series.map(drugi_series)` traži vrijednost po nazivu, praktično join po nazivu opštine
+- `plt.subplots` pravi platno (`fig`) i polje za crtanje (`ax`); `fig.savefig` snima sliku
+
+**Za provjeriti prije pisanja u rad**
+- Voda u Baru (17,9%), Podgorici (7,3%) i Ulcinju (5,7%): pretpostavka je Skadarsko jezero, nije provjereno
+- Žbunje je 0,0% u sedam sjevernih opština: može biti stvarno ili osobina klasifikacije
+- Močvara u Ulcinju (7,0%): nije provjereno
+
+**Za rad**
+- Korak 7: tačka centra Podgorice i buffer u metrima (EPSG:32634)

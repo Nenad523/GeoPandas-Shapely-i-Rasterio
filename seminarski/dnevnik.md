@@ -157,6 +157,7 @@ ________________________________________________________________________________
 - Karta udjela izgrađenog po opštinama, sačuvana u `slike/karta_izgradjeno_opstine.png`
 - Najveći udio izgrađenog: Tivat 9,2%, Budva 5,3%; Podgorica 2,5%
 - Klase 70 i 100 su zanemarljive (najviše Žabljak: 0,002% i 0,010%)
+- Nacrtano šest karata klasa (šuma, travnjak, žbunje, voda, močvara, izgrađeno) na jednoj slici: `slike/karte_klase_opstine.png`
 
 **Naučeno**
 - `series.map(drugi_series)` traži vrijednost po nazivu, praktično join po nazivu opštine

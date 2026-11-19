@@ -18,4 +18,24 @@ Rok: profesoru se javljam najkasnije sedmicu prije odbrane.
 - [ ] biblioteke/geopandas.md (poslije primjera)
 - [ ] biblioteke/rasterio.md (poslije primjera)
 
-## Faza 2: priprema (19.11)
+## Faza 2: primjer (od 19.11.)
+
+### Nivo 1: država → opštine
+- [x] Rječnik `NAZIVI` (šifre klasa → nazivi)
+- [x] 5a: isjecanje jedne opštine (Tivat), provjera površine poligona
+- [x] 5b: funkcija `udjeli()` (procenti klasa bez NoData)
+- [x] 5c: petlja kroz svih 23 opštine, tabela 23 × 10, zbir 100 u svakoj
+- [x] 6: tabela sa nazivima klasa i karta udjela izgrađenog (`slike/karta_izgradjeno_opstine.png`)
+- [x] Tabela sačuvana u `podaci/obradjeno/udjeli_po_opstinama.csv`
+- [x] Šest karata klasa (`slike/karte_klase_opstine.png`)
+- [ ] Provjera: voda (Bar, Podgorica, Ulcinj), žbunje na sjeveru, močvara (Ulcinj)
+
+### Nivo 2: od opštine do grada (po potrebi se smanjuje prvo)
+- [ ] Provjera centra Podgorice (19.26, 42.44) na karti
+- [ ] 7: tačka, prebacivanje u EPSG:32634, buffer 1/3/5/10 km, povratak u stepene
+- [ ] 8: isjecanje po krugovima, udio izgrađenog po prstenovima
+- [ ] 9: grafikon udjela po udaljenosti
+
+### Dokumentacija
+- [ ] izvori.md: stranica legende klasa WorldCover
+- [ ] Ograničenja za PDF: granice 2017, 23 opštine, samo kopno, ćelija nije 10 × 10 m

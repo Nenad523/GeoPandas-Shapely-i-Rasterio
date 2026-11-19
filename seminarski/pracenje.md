@@ -14,4 +14,8 @@ Rok: profesoru se javljam najkasnije sedmicu prije odbrane.
 - [x] Prvo učitavanje podataka (broj opština, CRS, rezolucija)
 - [x] Preuzeti i spojiti pločicu N39E018
 - [x] Teorija 1.1 i 1.2 u teorija.md
-- [ ] Osnove GeoPandas, Rasterio, Shapely u biblioteke/
+- [ ] biblioteke/shapely.md (poslije primjera)
+- [ ] biblioteke/geopandas.md (poslije primjera)
+- [ ] biblioteke/rasterio.md (poslije primjera)
+
+## Faza 2: priprema (19.11)

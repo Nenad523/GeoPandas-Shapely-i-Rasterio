@@ -41,3 +41,14 @@ ________________________________________________________________________________
 - Radi samo ravan račun nad brojevima koordinata. Zato presjek sa ivicom rastera treba raditi u stepenima, gdje je ivica prava linija.
 
 __________________________________________________________________________________________________________
+
+## mapping(): veza između Shapelyja i Rasterija
+
+- `mapping(geometrija)` pretvara Shapely geometriju u GeoJSON rječnik
+  (`{'type': ..., 'coordinates': ...}`).
+- Rasterio ne razumije Shapely objekte, ali razumije taj rječnik,
+  pa `mapping()` služi kao prevodilac između dvije biblioteke.
+- Koristim je pri isjecanju: `mask(src, [mapping(red.geometry)], crop=True)`.
+  Lista je potrebna jer `mask` prima više oblika odjednom.
+- Primjer: `mapping(Point(19.26, 42.44))` vraća
+  `{'type': 'Point', 'coordinates': (19.26, 42.44)}`.

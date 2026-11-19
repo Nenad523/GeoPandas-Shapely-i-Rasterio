@@ -44,3 +44,17 @@ ________________________________________________________________________________
 - Instalacija zavisi od GDAL-a, pa je conda sigurniji izbor.
 
 _________________________________________________________________________________________________
+
+## mask(): isjecanje rastera poligonom
+
+- Poziv: `isjecak, tr = mask(src, [mapping(geometrija)], crop=True)`
+- Poligon djeluje kao šablon: ćelije unutar poligona ostaju, ćelijama izvan upisuje se NoData (kod WorldCover-a 0).
+- Ćelija se računa kao unutra ako joj je središte unutar poligona (podrazumijevano, `all_touched=False`).
+- `crop=True` skraćuje izlaz na najmanji pravougaonik koji obuhvata poligon. Bez toga izlaz je velik kao cio raster.
+- Vraća dvije stvari:
+  - `isjecak`: NumPy niz oblika `(slojevi, redovi, kolone)`, šifre klasa ćelija
+  - `tr`: novi `transform`, koordinate gornjeg lijevog ugla isječka i veličina ćelije
+- `tr` je potreban jer se isječak ne poklapa sa početkom cijelog rastera. Stari `transform` bi isječak smjestio na pogrešno mjesto.
+- Poligon se prosljeđuje kao lista GeoJSON rječnika, zato je potreban `shapely.geometry.mapping()` (vidi shapely.md).
+- Vektor i raster moraju biti u istom CRS-u, inače `ValueError: Input shapes do not overlap raster`.
+- Ograničenje: rezultat zavisi od mreže ćelija, granica se ne siječe po ćeliji nego se ćelija uzima cijela ili nijedna.

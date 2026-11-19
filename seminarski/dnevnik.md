@@ -90,3 +90,45 @@ ________________________________________________________________________________
 - **Naučeno:** Širina je sjever-jug, a dužina istok-zapad, a meridijan je linija od pola do pola. U projektovanom sistemu x je istok, a y sjever u metrima. Metri se koriste za račun jer je metar stalna jedinica, a stepen dužine nije. UTM dijeli svijet na 60 zona širine 6°, a Crna Gora je u zoni 34 (od 18° do 24° istočno, središnji meridijan 21°). Vektor opisuje oblike preko koordinata, a raster je mreža ćelija sa jednom vrijednošću po ćeliji. Moji podaci: granice opština su vektor, WorldCover je raster.
 - **Za rad:** 1.1 Geoprostorni podaci, vektor i raster; 1.2 Koordinatni sistemi; 3.1 Primjer: problem i podaci
 __________________________________________________________________________________________________________________________
+
+
+## 19.11. (prva sesija)
+
+**Urađeno**
+- Napravljen rječnik `NAZIVI`: šifre klasa WorldCover-a → nazivi (11 klasa), originalni engleski nazivi u komentarima
+- Pripremljena ćelija 5a: isjecanje opštine Tivat (rezultat upisati kad pokrenem: oblik isječka i broj ćelija po klasama)
+
+**Problem i rjesenje:** 
+- Granice opština iz geoBoundaries (2017) obuhvataju samo kopno, pa su udjeli klasa računati od kopnene površine opštine, bez morskog dijela. Provjereno na Tivtu: površina poligona 42,40 km², ćelije sa podacima oko 42,06 km². Razlog zbog cega imamo ovoliko celija pokreivenih vodom je zbog toga sto su to celije koje su uutar ovoga minimalnog pravougaonika isjecka, ali nijesma unutar granica date opstine.
+
+**Naučeno**
+- `DataFrame.rename(columns=NAZIVI)` mijenja zaglavlja kolona prema rječniku, brojevi ostaju isti, original se ne mijenja. Koristiću ga u koraku 6.
+- `mapping()` (Shapely) pretvara geometriju u GeoJSON rječnik koji Rasterio razumije
+- `mask()` (Rasterio) izrezuje raster po poligonu: unutra ostaje, izvan postaje NoData (0); `crop=True` skraćuje na okvir poligona
+- `mask` vraća `isjecak` (niz ćelija) i `tr` (gdje isječak leži na Zemlji). Za brojanje klasa treba samo `isjecak`.
+
+**Za rad**
+- Pokrenuti NAZIVI i Tivat ćelije, upisati rezultate
+- U izvori.md upisati stranicu legende ESA WorldCover po kojoj sam provjerio šifre
+- Nastaviti sa 5b: funkcija za procente klasa, bez NoData (0)
+
+## 19.11. (druga sesija)
+
+**Urađeno (dopuna)**
+- Pokrenut korak 5a (Tivat): isječak oblika (1, 1380, 1452), 2.003.760 ćelija, od toga 1.336.103 sa šifrom 0 (izvan poligona)
+- Provjera: površina poligona 42,40 km², ćelije sa podacima oko 42,06 km² (razlika manja od 1%)
+- Napisana funkcija `udjeli(geometrija)`: isječe raster, izbaci šifru 0, vrati procente po klasama
+- Udjeli za Tivat: šuma 65,8%, žbunje 17,6%, izgrađeno 9,2%, travnjak 4,0%, voda 1,6%, močvara 0,9%, golo tlo 0,8%, njive 0,1% (zbir 100)
+
+**Problem i rješenje**
+- Očekivao sam da će zaliv ući u šifru 80. Slika nula je pokazala da poligon Tivta u geoBoundaries obuhvata samo kopno, pa more nije u proračunu.
+
+**Naučeno**
+- `np.unique(niz, return_counts=True)` vraća dva odvojena niza: šifre i brojeve
+- `pd.Series(broj, index=vrijednosti)` spaja ih u jednu listu u kojoj je svaki broj označen šifrom
+- `.sum()` sabira sve brojeve u Series-u; `drop(0)` mora ići prije `sum()`, inače procenti idu od cijelog pravougaonika
+- `series.rename(index=NAZIVI)` zamjenjuje šifre nazivima
+
+**Za rad**
+- Ograničenje za PDF: udjeli su računati od kopnene površine opštine (granice 2017, bez mora)
+- Sljedeće: 5c, petlja kroz 23 opštine

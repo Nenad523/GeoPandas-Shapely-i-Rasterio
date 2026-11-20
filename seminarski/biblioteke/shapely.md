@@ -33,6 +33,8 @@ ________________________________________________________________________________
 ## 3. Najvažnije mogućnosti
 - `box(lijevo, dolje, desno, gore)`: pravougaonik iz četiri broja (pravio sam okvir rastera).
 - `intersection`: dio koji dva oblika dijele.
+- `geometrija.buffer(r)` vraća poligon svih tačaka na udaljenosti do `r` od geometrije. Poluprečnik je u jedinicama koordinatnog sistema, pa buffer treba praviti u metričkom CRS-u (npr. EPSG:32634), ne u stepenima. Krug je aproksimiran mnogouglom, pa je površina blago manja od π·r².
+- `poligon.area` vraća površinu u kvadratnim jedinicama CRS-a.
 
 ## 4. Formati i tipovi podataka
 - Tipovi oblika: Polygon (jedan komad) i MultiPolygon (više odvojenih komada, npr. Herceg Novi).

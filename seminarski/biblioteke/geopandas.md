@@ -38,6 +38,9 @@ ________________________________________________________________________________
 - `GeoDataFrame.plot(column=...)` boji poligone prema koloni (koropletna karta); parametri `cmap`, `legend`, `legend_kwds`, `ax`.
 - `GeoDataFrame.boundary` vraća samo granice poligona (linije), koje se mogu nacrtati preko rastera.
 - `series.map(drugi_series)` povezuje tabelu sa geometrijom po nazivu opštine.
+- `GeoSeries(lista_geometrija, crs=...)` pravi niz geometrija sa koordinatnim sistemom. Sama Shapelyjeva geometrija ne pamti CRS, pa za `to_crs` treba GeoSeries ili GeoDataFrame.
+- `to_crs(...)` preračunava koordinate u drugi sistem i vraća novi objekat.
+- `.iloc[0]` vraća element po poziciji (npr. samu geometriju iz GeoSeries-a).
 
 ## 4. Formati i tipovi podataka
 - Učitao sam GeoJSON; oblici su Polygon i MultiPolygon.

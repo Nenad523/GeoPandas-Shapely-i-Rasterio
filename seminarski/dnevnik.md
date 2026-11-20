@@ -213,3 +213,24 @@ ________________________________________________________________________________
 **Naučeno**
 - U Shapelyju je `Point(dužina, širina)`, a izvori često daju širinu pa dužinu, pa se redoslijed mora zamijeniti.
 - `gpd.GeoSeries([Point(...)], crs="EPSG:4326")` stavlja tačku u GeoSeries sa koordinatnim sistemom, a `.to_crs("EPSG:32634")` je prevodi u metre.
+
+**Korak 7a: centar u metrima**
+- Tačka Trga nezavisnosti (19.2631 E, 42.4412 N) prebačena iz EPSG:4326 u EPSG:32634: `POINT (357150.01 4700225.44)`.
+- x = 357 150 m: u UTM zoni 34 x se mjeri od lažnog početka 500 000 m na središnjem meridijanu (21° E), pa tačka leži oko 143 km zapadno od njega; y = 4 700 225 m je udaljenost od ekvatora ka sjeveru.
+- Isti ispis dobijen i nezavisnom provjerom (pyproj), pa je prevod potvrđen.
+
+**Naučeno**
+- `GeoSeries([Point(...)], crs="EPSG:4326")`: `crs` je samo oznaka u čemu su brojevi, ne preračunava ništa.
+- `to_crs` vraća novi GeoSeries, original ostaje u stepenima. Koordinate su isto mjesto, drugi zapis.
+- `.iloc[0]` uzima element po poziciji; bez toga `print` ispisuje cijeli GeoSeries.
+
+
+**Korak 7b: krugovi oko centra**
+- `buffer` pravljen na tački u metrima (EPSG:32634), poluprečnici 1000, 3000, 5000 i 10000 m.
+- Površine krugova: 3,14; 28,23; 78,41; 313,65 km². Poklapa se sa računom (π·r² daje 3,14; 28,27; 78,54; 314,16 km²), uz manju razliku jer je krug aproksimiran mnogouglom.
+- Provjera: ako bi površine bile reda veličine 0,000003 ili 3 140 000, koordinate ne bi bile u metrima.
+
+**Naučeno**
+- `buffer(r)` pravi poligon od svih tačaka na udaljenosti do `r` od geometrije; `r` je u jedinicama CRS-a, pa u stepenima ne bi dao pravi krug.
+- `poligon.area` vraća površinu u jedinicama CRS-a na kvadrat (ovdje m²).
+- `for r in lista:` ponavlja blok za svaki element liste.

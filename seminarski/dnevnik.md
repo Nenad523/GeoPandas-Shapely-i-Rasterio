@@ -205,3 +205,11 @@ ________________________________________________________________________________
 _____________________________________________________________________________________________________________________
 
 ## 20.11. (prva sesija)
+
+**Centar za nivo 2**
+- Centar Podgorice je Trg nezavisnosti: 42.4412 N, 19.2631 E (42°26′28,5″ N, 19°15′47,1″ E). Izvor: [upisati stvarni izvor]. Provjereno na OpenStreetMap-u: [da/ne, gdje pada].
+- Izbor centra je proizvoljan i utiče na udjele po prstenovima, naročito na unutrašnji prsten od 1 km.
+
+**Naučeno**
+- U Shapelyju je `Point(dužina, širina)`, a izvori često daju širinu pa dužinu, pa se redoslijed mora zamijeniti.
+- `gpd.GeoSeries([Point(...)], crs="EPSG:4326")` stavlja tačku u GeoSeries sa koordinatnim sistemom, a `.to_crs("EPSG:32634")` je prevodi u metre.

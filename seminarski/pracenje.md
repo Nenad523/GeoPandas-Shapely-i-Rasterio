@@ -31,7 +31,7 @@ Rok: profesoru se javljam najkasnije sedmicu prije odbrane.
 - [x] Provjera: voda (Bar, Podgorica, Ulcinj), žbunje na sjeveru, močvara (Ulcinj)
 
 ### Nivo 2: od opštine do grada (po potrebi se smanjuje prvo)
-- [ ] Provjera centra Podgorice (19.26, 42.44) na karti
+- [x] Provjera centra Podgorice (19.26, 42.44) na karti
 - [ ] 7: tačka, prebacivanje u EPSG:32634, buffer 1/3/5/10 km, povratak u stepene
 - [ ] 8: isjecanje po krugovima, udio izgrađenog po prstenovima
 - [ ] 9: grafikon udjela po udaljenosti

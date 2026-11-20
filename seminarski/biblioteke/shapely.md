@@ -39,7 +39,7 @@ ________________________________________________________________________________
 
 ## 5. Prednosti i ograničenja
 - Radi samo ravan račun nad brojevima koordinata. Zato presjek sa ivicom rastera treba raditi u stepenima, gdje je ivica prava linija.
-
+- `Point(dužina, širina)`: prva koordinata je x (dužina), druga y (širina). Izvori često pišu obrnuto, pa treba paziti na redoslijed.
 __________________________________________________________________________________________________________
 
 ## mapping(): veza između Shapelyja i Rasterija

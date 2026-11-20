@@ -28,7 +28,7 @@ Rok: profesoru se javljam najkasnije sedmicu prije odbrane.
 - [x] 6: tabela sa nazivima klasa i karta udjela izgrađenog (`slike/karta_izgradjeno_opstine.png`)
 - [x] Tabela sačuvana u `podaci/obradjeno/udjeli_po_opstinama.csv`
 - [x] Šest karata klasa (`slike/karte_klase_opstine.png`)
-- [ ] Provjera: voda (Bar, Podgorica, Ulcinj), žbunje na sjeveru, močvara (Ulcinj)
+- [x] Provjera: voda (Bar, Podgorica, Ulcinj), žbunje na sjeveru, močvara (Ulcinj)
 
 ### Nivo 2: od opštine do grada (po potrebi se smanjuje prvo)
 - [ ] Provjera centra Podgorice (19.26, 42.44) na karti

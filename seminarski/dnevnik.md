@@ -158,15 +158,50 @@ ________________________________________________________________________________
 - Najveći udio izgrađenog: Tivat 9,2%, Budva 5,3%; Podgorica 2,5%
 - Klase 70 i 100 su zanemarljive (najviše Žabljak: 0,002% i 0,010%)
 - Nacrtano šest karata klasa (šuma, travnjak, žbunje, voda, močvara, izgrađeno) na jednoj slici: `slike/karte_klase_opstine.png`
+- Snimanje tabele (to_csv) i provjera da su CSV i slika u folderima.
 
 **Naučeno**
 - `series.map(drugi_series)` traži vrijednost po nazivu, praktično join po nazivu opštine
 - `plt.subplots` pravi platno (`fig`) i polje za crtanje (`ax`); `fig.savefig` snima sliku
+
+**Problem i rješenje**
+- Voda: visok udio u Baru (17,9%) i Podgorici (7,3%), blizu nule u većini ostalih opština
+- Žbunje: oštar sjever–jug obrazac, na sjeveru blizu 0, na jugu do 17,6%
+- Močvara: najviše u Ulcinju (7,0%), Podgorica (3,8%), Cetinje (2,2%)
+- Skala šume i travnjaka ne počinje od nule, pa razlike vizuelno izgledaju veće
+- Uzroci vode, žbunja i močvare nisu provjereni
 
 **Za provjeriti prije pisanja u rad**
 - Voda u Baru (17,9%), Podgorici (7,3%) i Ulcinju (5,7%): pretpostavka je Skadarsko jezero, nije provjereno
 - Žbunje je 0,0% u sedam sjevernih opština: može biti stvarno ili osobina klasifikacije
 - Močvara u Ulcinju (7,0%): nije provjereno
 
+**Urađeno (dopuna 4)**
+- Tabela udjela sačuvana u `podaci/obradjeno/udjeli_po_opstinama.csv`
+- Šest karata klasa na jednoj slici: `slike/karte_klase_opstine.png`
+- Provjera vode: karta ćelija sa šifrom 80 za Bar i Podgoricu pokazuje jedno veliko vodno tijelo na jugoistoku; poređenjem sa mapom potvrđeno da je to Skadarsko jezero
+- Ravne ivice jezera na karti su granica poligona (poligon siječe jezero), a ne obala
+
+**Naučeno**
+- `mask` prima listu više oblika odjednom, pa je moguće isjeći raster po više opština u jednom pozivu
+- `tr` iz `mask` služi da se isječak nacrta sa pravim koordinatama: gornji lijevi ugao (`tr.c`, `tr.f`) i veličina ćelije (`tr.a`, `tr.e`)
+- `isj[0][::10, ::10]` uzima svaki deseti red i kolonu, što ubrzava crtanje
+- `plt.subplots(2, 3)` i `osi.flat` za više karata na jednoj slici
+
+**Viđeno na kartama**
+- Voda: visok udio u Baru (17,9%) i Podgorici (7,3%), a dolazi iz Skadarskog jezera
+- Žbunje: oštar sjever–jug obrazac (sjever blizu 0, jug do 17,6%); uzrok nije provjeren
+- Močvara: najviše Ulcinj (7,0%), Podgorica (3,8%), Cetinje (2,2%); uzrok nije provjeren
+- Skala šume i travnjaka ne počinje od nule, pa razlike izgledaju veće
+
+**Za rad**
+- Ograničenje za PDF: poligoni opština režu Skadarsko jezero granicom, pa je uračunat samo dio unutar granica
+- Provjeriti žbunje na sjeveru i močvaru u Ulcinju
+- Sljedeće: korak 7 (tačka, buffer)
+
 **Za rad**
 - Korak 7: tačka centra Podgorice i buffer u metrima (EPSG:32634)
+
+_____________________________________________________________________________________________________________________
+
+## 20.11. (prva sesija)

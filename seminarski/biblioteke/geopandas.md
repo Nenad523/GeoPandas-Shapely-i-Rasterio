@@ -35,6 +35,9 @@ ________________________________________________________________________________
 - `.crs`, `.total_bounds`: koordinatni sistem i okvir svih oblika zajedno.
 - `.to_crs`: prebacivanje u drugi sistem (stepeni u metre).
 - `.intersection` i `.area`: presjek svih oblika odjednom i površina.
+- `GeoDataFrame.plot(column=...)` boji poligone prema koloni (koropletna karta); parametri `cmap`, `legend`, `legend_kwds`, `ax`.
+- `GeoDataFrame.boundary` vraća samo granice poligona (linije), koje se mogu nacrtati preko rastera.
+- `series.map(drugi_series)` povezuje tabelu sa geometrijom po nazivu opštine.
 
 ## 4. Formati i tipovi podataka
 - Učitao sam GeoJSON; oblici su Polygon i MultiPolygon.

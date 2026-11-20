@@ -58,3 +58,5 @@ ________________________________________________________________________________
 - Poligon se prosljeđuje kao lista GeoJSON rječnika, zato je potreban `shapely.geometry.mapping()` (vidi shapely.md).
 - Vektor i raster moraju biti u istom CRS-u, inače `ValueError: Input shapes do not overlap raster`.
 - Ograničenje: rezultat zavisi od mreže ćelija, granica se ne siječe po ćeliji nego se ćelija uzima cijela ili nijedna.
+- `mask` može primiti listu od više oblika: `mask(src, [mapping(g) for g in geometrije], crop=True)`. Isječak je tada najmanji pravougaonik koji obuhvata sve oblike, a ćelije izvan svih oblika dobijaju NoData.
+- `transform` iz `mask` koristim za crtanje sa koordinatama: `tr.c`, `tr.f` su gornji lijevi ugao isječka, `tr.a` i `tr.e` veličina ćelije (`tr.e` je negativno).

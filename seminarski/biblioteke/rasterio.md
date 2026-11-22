@@ -60,3 +60,4 @@ ________________________________________________________________________________
 - Ograničenje: rezultat zavisi od mreže ćelija, granica se ne siječe po ćeliji nego se ćelija uzima cijela ili nijedna.
 - `mask` može primiti listu od više oblika: `mask(src, [mapping(g) for g in geometrije], crop=True)`. Isječak je tada najmanji pravougaonik koji obuhvata sve oblike, a ćelije izvan svih oblika dobijaju NoData.
 - `transform` iz `mask` koristim za crtanje sa koordinatama: `tr.c`, `tr.f` su gornji lijevi ugao isječka, `tr.a` i `tr.e` veličina ćelije (`tr.e` je negativno).
+- `mask` prima oblike bez oznake koordinatnog sistema i pretpostavlja da su u CRS-u rastera. Ako se ne preklapaju, javlja `ValueError: Input shapes do not overlap raster`; ako se brojevi slučajno preklope, a CRS se razlikuje, isječe pogrešno mjesto bez upozorenja. Zato se prije `mask` mora provjeriti da su vektor i raster u istom CRS-u.

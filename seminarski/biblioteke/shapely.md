@@ -36,6 +36,13 @@ ________________________________________________________________________________
 - `geometrija.buffer(r)` vraća poligon svih tačaka na udaljenosti do `r` od geometrije. Poluprečnik je u jedinicama koordinatnog sistema, pa buffer treba praviti u metričkom CRS-u (npr. EPSG:32634), ne u stepenima. Krug je aproksimiran mnogouglom, pa je površina blago manja od π·r².
 - `poligon.area` vraća površinu u kvadratnim jedinicama CRS-a.
 
+## difference(): prsten od dva kruga
+
+- `veci.difference(manji)` vraća dio `veci` koji ne pripada `manji` — ono što ostaje kad se manji oblik "izreže" iz većeg.
+- Koristim za prstenove: `krugovi_m.iloc[i].difference(krugovi_m.iloc[i-1])` daje pojas između dva poluprečnika, bez dvostrukog brojanja ćelija bliže centru.
+- Za razliku od `buffer`, ovdje oba oblika moraju biti u istom CRS-u (ovdje metri), jer se poredi njihova stvarna geometrija, ne samo udaljenost od tačke.
+- `difference` poredi dvije geometrije direktno, broj po broj, bez automatskog prevođenja CRS-a — obje moraju već biti u istom sistemu, inače rezultat nema smisla (bez upozorenja). `buffer` prima samo jednu geometriju i jedan broj, pa pitanje "poklapanja CRS-a" tu ne postoji — bitno je samo da taj broj (poluprečnik) bude u istim jedinicama kao CRS te geometrije.
+
 ## 4. Formati i tipovi podataka
 - Tipovi oblika: Polygon (jedan komad) i MultiPolygon (više odvojenih komada, npr. Herceg Novi).
 

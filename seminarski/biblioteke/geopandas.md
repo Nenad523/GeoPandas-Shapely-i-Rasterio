@@ -41,6 +41,8 @@ ________________________________________________________________________________
 - `GeoSeries(lista_geometrija, crs=...)` pravi niz geometrija sa koordinatnim sistemom. Sama Shapelyjeva geometrija ne pamti CRS, pa za `to_crs` treba GeoSeries ili GeoDataFrame.
 - `to_crs(...)` preračunava koordinate u drugi sistem i vraća novi objekat.
 - `.iloc[0]` vraća element po poziciji (npr. samu geometriju iz GeoSeries-a).
+- `GeoSeries.bounds` vraća tabelu sa kolonama `minx`, `miny`, `maxx`, `maxy`: okvir svake geometrije.
+- `GeoSeries(lista, index=lista_naziva, crs=...)` omogućava imenovanje redova (npr. po poluprečniku).
 
 ## 4. Formati i tipovi podataka
 - Učitao sam GeoJSON; oblici su Polygon i MultiPolygon.

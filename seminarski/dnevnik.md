@@ -234,3 +234,30 @@ ________________________________________________________________________________
 - `buffer(r)` pravi poligon od svih tačaka na udaljenosti do `r` od geometrije; `r` je u jedinicama CRS-a, pa u stepenima ne bi dao pravi krug.
 - `poligon.area` vraća površinu u jedinicama CRS-a na kvadrat (ovdje m²).
 - `for r in lista:` ponavlja blok za svaki element liste.
+
+**Korak 7c: krugovi nazad u stepene**
+- Krugovi iz EPSG:32634 prevedeni u CRS rastera (`src.crs` = EPSG:4326).
+- Granice kruga od 10 km: minx 19.142, miny 42.351, maxx 19.385, maxy 42.531; svi krugovi su unutar okvira rastera.
+- U stepenima je krug širi nego viši (0,243° prema 0,180°, odnos oko 1,35) jer je stepen dužine kraći od stepena širine na ovoj geografskoj širini.
+- Zašto vektor prevodim u CRS rastera, a ne obrnuto: raster ima oko 560 miliona ćelija, prevođenje bi ga iznova računalo i mijenjalo ćelije (preuzorkovanje), a vektor od četiri kruga se prevodi trenutno i bez gubitka.
+
+**Naučeno**
+- Pravilo: mjerim u metrima (buffer u EPSG:32634), sječem u CRS-u rastera (mask u EPSG:4326).
+- `GeoSeries(lista, index=..., crs=...)` daje redovima nazive; `.bounds` vraća minx, miny, maxx, maxy za svaku geometriju.
+- Napomena za ograničenja: ćelija u stepenima nije svuda iste površine, na opsegu od 20 km razlika je mala (moja procjena oko 0,3%), pa udjele računam brojanjem ćelija.
+
+**Naučeno (dopuna uz 7c)**
+- Konverzije CRS-a su dvije, i svaka ima razlog: u metre zato da `buffer` pravi prave krugove, nazad u stepene zato da se vektor poklopi sa rasterom. Bez povratka `mask` ne bi našao preklapanje.
+- Ideja je upisana u `teorija.md`, dio 1.2.
+
+# 22.11
+
+**Korak 8a: zašto prstenovi, ne puni krugovi**
+- Krug od 3 km sadrži u sebi sve ćelije kruga od 1 km (svaka tačka bliža od 1 km centru je automatski bliža i od 3 km).
+- Da smo udio računali po punim krugovima, ćelije blizu centra bi ulazile u račun više puta (jednom za svaki veći krug), i svaki sljedeći krug bi se samo "razblažio" prethodnim.
+- Prsten (razlika dva kruga, `difference`) izoluje samo pojas između dvije udaljenosti, pa se pravo poredi: centar protiv bliže periferije protiv dalje periferije.
+- Izračunate površine prstenova: [upisati nakon pokretanja ćelije], trebalo bi da budu 3,14 / 25,09 / 50,18 / 235,24 km² (zbir 313,65)
+
+**Korak 8a: prstenovi**
+- Prstenovi napravljeni razlikom krugova (`difference`), u metrima (EPSG:32634), pa prevedeni u CRS rastera.
+- Površine: 0–1 km 3,14 km²; 1–3 km 25,09 km²; 3–5 km 50,18 km²; 5–10 km 235,24 km² (zbir 313,65, poklapa se sa krugom od 10 km).

@@ -67,6 +67,36 @@ ________________________________________________________________________________
 - WorldCover pločice su 3x3 stepena u EPSG:4326, NoData je 0, granice su iz 2017. i imaju 23 opštine.
 
 ## 1.2 Koordinatni sistemi
+- Prevodi se vektor u CRS rastera, ne raster u CRS vektora: prevođenje rastera je skupo i mijenja ćelije (preuzorkovanje), a prevođenje vektora je brzo i ne dira podatke.
+
+### Zašto stepen dužine nije isti kao stepen širine
+
+- Stepen širine (sjever–jug) je uvijek oko 111 km, jer se mjeri duž meridijana, a svi meridijani su polovine velikih krugova iste dužine.
+- Stepen dužine (istok–zapad) mjeri se duž paralele. Meridijani se sustižu na polovima, pa je razmak između njih sve manji što se ide ka polu. Zato je stepen dužine kraći od stepena širine: približno 111 km × cos(geografska širina).
+- Na ekvatoru je cos 0° = 1, pa su oba stepena jednaka (oko 111 km). Na 42,44° N (Podgorica) je cos ≈ 0,74, pa je stepen dužine oko 82 km. Na polu bi bio 0.
+- Posljedica: ista udaljenost izražena u stepenima nije ista u svim pravcima, pa krug napravljen u stepenima izgleda kao elipsa na terenu. Zato se buffer pravi u metrima.
+- Intuicija: narandža isječena na kriške. Dužina kriške (sjever–jug) je svuda ista, a širina kriške (istok–zapad) se sužava ka vrhu.
+
+- Vektorske operacije kao `difference`, `intersection` i `union` kombinuju dva oblika u treći. `difference(A, B)` = A minus dio koji se preklapa sa B. Koriste se kad treba izdvojiti pojas ili dio koji se ne preklapa, umjesto cijele oblasti.
+
+### Zašto se koordinatni sistemi mijenjaju u toku rada
+
+U jednom radu isti podatak često treba zapisati u dva koordinatna sistema, jer svaki od njih služi za drugi posao.
+
+- **Geografski sistem (EPSG:4326, stepeni)** zapisuje položaj uglovima. Rasteri (kao WorldCover) su obično u njemu: svaka ćelija ima adresu u stepenima. Nije pogodan za mjerenje, jer stepen nije svuda isti u kilometrima: stepen širine je oko 111 km, a stepen dužine na 43° N oko 81 km.
+- **Projektovani sistem (EPSG:32634, UTM zona 34N, metri)** zapisuje položaj u metrima. Pogodan je za mjerenje udaljenosti i površina u području koje zona pokriva.
+
+Zato se u primjeru radi ovim redom:
+
+1. tačka centra se zapisuje u stepenima,
+2. prevodi se u metre (`to_crs`),
+3. oko nje se pravi `buffer` poluprečnika 1, 3, 5 i 10 km: u metrima je poluprečnik jednak u svim pravcima, dok bi u stepenima krug postao elipsa,
+4. krugovi se prevode nazad u CRS rastera,
+5. rasterom se isijeca (`mask`) tek kad se vektor i raster poklapaju u CRS-u.
+
+Vektor se prevodi u CRS rastera, a ne obrnuto: prevođenje rastera iznova računa sve njegove ćelije (preuzorkovanje) i mijenja ih, a prevođenje vektora od nekoliko poligona je brzo i ne dira podatke.
+
+Opšte pravilo: **mjeri se u metričkom sistemu, a sječe se u sistemu rastera.** Promjena sistema ne pomjera objekat na Zemlji, mijenja samo način zapisa.
 
 ### Šta je koordinatni sistem
 - Način da se položaj tačke na Zemlji zapiše brojevima. Isto mjesto može se zapisati na više načina, pa brojevi imaju smisla samo uz sistem u kojem su dati.

@@ -261,3 +261,9 @@ ________________________________________________________________________________
 **Korak 8a: prstenovi**
 - Prstenovi napravljeni razlikom krugova (`difference`), u metrima (EPSG:32634), pa prevedeni u CRS rastera.
 - Površine: 0–1 km 3,14 km²; 1–3 km 25,09 km²; 3–5 km 50,18 km²; 5–10 km 235,24 km² (zbir 313,65, poklapa se sa krugom od 10 km).
+
+**Korak 8b: udio izgrađenog po prstenu**
+- Tabela 4 × 8 (prstenovi × klase), udio izgrađenog: 0–1 km 55,9%, 1–3 km 49,1%, 3–5 km 13,4%, 5–10 km 4,5%
+- Potvrđena pretpostavka: udio izgrađenog opada sa udaljenošću od centra, i to naglo između 1–3 km i 3–5 km
+- Šuma i travnjak rastu sa udaljenošću (38,1%→31,3% šuma relativno stabilno, ali travnjak 1,5%→27,8% jasno raste)
+- Poređenje sa nivoom 1: prosjek cijele opštine Podgorica bio je 2,5% izgrađenog — prsten 0–1 km pokazuje da je centar u stvarnosti preko 55%, prosjek opštine to sakriva jer je opština ogromna

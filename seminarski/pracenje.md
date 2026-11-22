@@ -34,7 +34,7 @@ Rok: profesoru se javljam najkasnije sedmicu prije odbrane.
 - [x] Provjera centra Podgorice (19.26, 42.44) na karti
 - [ ] 7: tačka, prebacivanje u EPSG:32634, buffer 1/3/5/10 km, povratak u stepene
 - [x] 8a: prstenovi (razlika krugova)
-- [ ] 8b: udio izgrađenog po prstenu
+- [x] 8b: udio izgrađenog po prstenu
 - [ ] 9: grafikon udjela po udaljenosti
 - [ ] Provjeriti iz izvora: 1° širine ≈ 111 km, 1° dužine ≈ 111 km × cos(širina) (82 km na 42,44° N); upisati izvor u izvori.md
 

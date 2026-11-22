@@ -273,5 +273,9 @@ ________________________________________________________________________________
 - Grafikon potvrđuje tabelu: nagli pad sa 55,9% (0–1 km) na 4,5% (5–10 km)
 - Ovim je primjer završen: nivo 1 (opštine) i nivo 2 (prstenovi oko Podgorice)
 
+**Dopuna uz korak 9: karta prstenova**
+- Nacrtana karta: ćelije izgrađenog (šifra 50) preko cijelog okvira 10 km, sa granicama prstenova. Sačuvana u `slike/prstenovi_i_izgradjeno.png`.
+- Vizuelna potvrda tabele: gusto izgrađeno jezgro unutar 1–3 km, naglo rjeđe dalje; vidljiva i linearna infrastruktura (put/pruga) izvan jezgra
+
 **Provjera**
 - `tabela_prstenova.sum(axis=1)` daje 100,0 u sva četiri reda — tabela je ispravna

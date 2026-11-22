@@ -38,6 +38,7 @@ Rok: profesoru se javljam najkasnije sedmicu prije odbrane.
 - [x] 9: grafikon udjela po udaljenosti
 - [x] Primjer završen (nivo 1 i nivo 2)
 - [x] Provjereno iz izvora: 1° širine ≈ 111 km, 1° dužine ≈ 111 km × cos(širina) (82 km na 42,44° N); izvori upisani u izvori.md
+- [x] Karta prstenova preko stvarnog rastera
 
 ### Dokumentacija
 - [ ] izvori.md: stranica legende klasa WorldCover

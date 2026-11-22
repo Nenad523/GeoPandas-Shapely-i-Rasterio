@@ -267,3 +267,11 @@ ________________________________________________________________________________
 - Potvrđena pretpostavka: udio izgrađenog opada sa udaljenošću od centra, i to naglo između 1–3 km i 3–5 km
 - Šuma i travnjak rastu sa udaljenošću (38,1%→31,3% šuma relativno stabilno, ali travnjak 1,5%→27,8% jasno raste)
 - Poređenje sa nivoom 1: prosjek cijele opštine Podgorica bio je 2,5% izgrađenog — prsten 0–1 km pokazuje da je centar u stvarnosti preko 55%, prosjek opštine to sakriva jer je opština ogromna
+
+**Korak 9: grafikon**
+- Stubičasti grafikon udjela izgrađenog po prstenovima, sačuvan u `slike/graf_izgradjeno_prstenovi.png`
+- Grafikon potvrđuje tabelu: nagli pad sa 55,9% (0–1 km) na 4,5% (5–10 km)
+- Ovim je primjer završen: nivo 1 (opštine) i nivo 2 (prstenovi oko Podgorice)
+
+**Provjera**
+- `tabela_prstenova.sum(axis=1)` daje 100,0 u sva četiri reda — tabela je ispravna

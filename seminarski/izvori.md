@@ -6,3 +6,5 @@
 | 4 | podaci | geoBoundaries (William & Mary geoLab), izvor: OpenStreetMap, Wambacher | geoBoundaries gbOpen, Montenegro, ADM1 (2017) | https://www.geoboundaries.org | 16.11.2026 | CC BY 4.0 | granice opština, vektor | 3.1 |
 | 5 | Mapa | OpenStreetMap contributors | OpenStreetMap, prikaz Skadarskog jezera | https://www.openstreetmap.org/ | 20.11.2026 | ODbL, © OpenStreetMap contributors | Vizuelna provjera oblika vodnog tijela (šifra 80) u Baru i Podgorici | 4.1 (ograničenja) |
 | 6 | Koordinate | Wikipedia contributors | [Naziv članka], Wikipedia | [tačan link do članka] | 20.11.2026 | CC BY-SA 4.0 | Centar za buffer (nivo 2) | 3.1 / 3.3 |
+| 7 | Enciklopedija | Wikipedia contributors | Latitude — Length of a degree of latitude | https://en.wikipedia.org/wiki/Latitude | 22.11.2026 | CC BY-SA 4.0 | Potvrda: 1° širine ≈ 111 km | 1.2 |
+| 8 | Enciklopedija | Wikipedia contributors | Longitude — Length of a degree of longitude | https://en.wikipedia.org/wiki/Longitude | 22.11.2026 | CC BY-SA 4.0 | Potvrda formule: 1° dužine = 111 km × cos(širina) | 1.2 |

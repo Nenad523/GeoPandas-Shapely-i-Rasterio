@@ -76,6 +76,7 @@ ________________________________________________________________________________
 - Na ekvatoru je cos 0° = 1, pa su oba stepena jednaka (oko 111 km). Na 42,44° N (Podgorica) je cos ≈ 0,74, pa je stepen dužine oko 82 km. Na polu bi bio 0.
 - Posljedica: ista udaljenost izražena u stepenima nije ista u svim pravcima, pa krug napravljen u stepenima izgleda kao elipsa na terenu. Zato se buffer pravi u metrima.
 - Intuicija: narandža isječena na kriške. Dužina kriške (sjever–jug) je svuda ista, a širina kriške (istok–zapad) se sužava ka vrhu.
+- Napomena: 111 km po stepenu širine je zaokružena vrijednost. Pravi broj blago varira (od oko 110,6 do 111,7 km) jer Zemlja nije savršena kugla, nego blago spljoštena. Za ovaj rad razlika je zanemarljiva.
 
 - Vektorske operacije kao `difference`, `intersection` i `union` kombinuju dva oblika u treći. `difference(A, B)` = A minus dio koji se preklapa sa B. Koriste se kad treba izdvojiti pojas ili dio koji se ne preklapa, umjesto cijele oblasti.
 

@@ -35,8 +35,9 @@ Rok: profesoru se javljam najkasnije sedmicu prije odbrane.
 - [ ] 7: tačka, prebacivanje u EPSG:32634, buffer 1/3/5/10 km, povratak u stepene
 - [x] 8a: prstenovi (razlika krugova)
 - [x] 8b: udio izgrađenog po prstenu
-- [ ] 9: grafikon udjela po udaljenosti
-- [ ] Provjeriti iz izvora: 1° širine ≈ 111 km, 1° dužine ≈ 111 km × cos(širina) (82 km na 42,44° N); upisati izvor u izvori.md
+- [x] 9: grafikon udjela po udaljenosti
+- [x] Primjer završen (nivo 1 i nivo 2)
+- [x] Provjereno iz izvora: 1° širine ≈ 111 km, 1° dužine ≈ 111 km × cos(širina) (82 km na 42,44° N); izvori upisani u izvori.md
 
 ### Dokumentacija
 - [ ] izvori.md: stranica legende klasa WorldCover

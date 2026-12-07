@@ -5,7 +5,11 @@
 # Rasterio
 
 ## 1. Čemu služi i koje probleme rješava
-*(Podsjetnik: sa kojim podacima radi i šta olakšava)*
+- Biblioteka za čitanje, obradu i pisanje rasterskih podataka (mreža ćelija sa vrijednostima) u Pythonu.
+- Rasterski fajlovi (npr. GeoTIFF) su složeni: sadrže ne samo vrijednosti ćelija nego i koordinatni sistem, okvir, rezoluciju, broj traka i oznaku za prazne ćelije (NoData). Bez Rasterija bi pristup tim podacima zahtijevao ručno parsiranje formata.
+- Ključna mogućnost: isjecanje rastera oblikom poligona (`mask`) — izvlači samo dio rastera koji pripada nekom području (opštini, krugu), što omogućava analizu po zonama.
+- Ne učitava cijeli raster u memoriju pri otvaranju — čita samo dijelove koji trebaju, što je bitno za velike fajlove (WorldCover pločica ima preko 1,2 milijarde ćelija za 36000×36000).
+- Oslanja se na GDAL (niži sloj koji razumije formate), a Rasterio ga obavija u Python interfejs koji je čitljiviji od direktnog rada sa GDAL-om.
 
 ## 2. Glavne karakteristike
 - Raster zna svoj koordinatni sistem i okvir (`src.crs`, `src.bounds`), pa se zna gdje leži na Zemlji.

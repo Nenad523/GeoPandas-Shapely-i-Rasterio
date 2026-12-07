@@ -5,7 +5,11 @@
 # GeoPandas
 
 ## 1. Čemu služi i koje probleme rješava
-*(Podsjetnik: šta dodaje običnoj tabeli i zašto je to korisno)*
+- Spaja tabelu (redovi, kolone, atributi) sa geometrijom (oblici iz Shapelyja) u jednu strukturu — GeoDataFrame.
+- Bez nje bi geometrije i podaci o njima (ime opštine, šifra, površina) bili odvojeni, pa bi svako spajanje i filtriranje zahtijevalo ručno praćenje koji oblik pripada kojem redu.
+- Dodaje ono što Shapely nema: koordinatni sistem (`crs`) i mogućnost prebacivanja između sistema (`to_crs`), jer pojedinačna Shapely geometrija ne zna u kojem je sistemu.
+- Omogućava rad sa cijelom kolekcijom oblika odjednom (presjek svih 23 opština sa okvirom rastera u jednom pozivu), umjesto petlje oblik po oblik.
+- Crta karte direktno iz tabele (`plot`), bez ručnog podešavanja — boja poligona zavisi od vrijednosti u koloni.
 
 ## 2. Glavne karakteristike
 - GeoDataFrame je tabela sa kolonom `geometry` u kojoj su oblici; GeoSeries je samo ta kolona, uz koordinatni sistem.

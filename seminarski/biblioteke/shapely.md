@@ -12,8 +12,10 @@
 - Zato je Shapely temelj: GeoPandas interno čuva oblike kao Shapely objekte, a Rasterio prima oblike preko Shapelyjeve `mapping()` funkcije.
 
 ## 2. Glavne karakteristike
+- Radi sa jednim oblikom: jedan poligon, jedna tačka, jedan presjek. Nema tabele, nema kolona — samo geometrija.
 - Pojedinačni oblik ne zna svoj koordinatni sistem; to dodaje tek GeoSeries ili GeoDataFrame.
 - Radi samo ravan račun nad brojevima koordinata — ne zna ništa o obliku Zemlje. Zato presjek sa ivicom rastera treba raditi u stepenima, gdje je ivica prava linija.
+- Nudi gotove tipove: `Point`, `Polygon`, `MultiPolygon`, `LineString` i druge, sa provjerom ispravnosti (`is_valid`).
 
 ## 3. Najvažnije mogućnosti (4 do 5, uz kratak isječak)
 

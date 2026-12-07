@@ -44,12 +44,12 @@
 - Operacije nad dva oblika (`difference`, `intersection`) ne provjeravaju da li su oblici u istom CRS-u — ako nisu, rezultat je pogrešan, bez upozorenja.
 
 ## 6. Odnos prema drugim bibliotekama
-
+ 
 **mapping(): veza između Shapelyja i Rasterija**
 - `mapping(geometrija)` pretvara Shapely geometriju u GeoJSON rječnik (`{'type': ..., 'coordinates': ...}`).
 - Rasterio ne razumije Shapely objekte, ali razumije taj rječnik, pa `mapping()` služi kao prevodilac između dvije biblioteke.
 - Koristim je pri isjecanju: `mask(src, [mapping(red.geometry)], crop=True)`. Lista je potrebna jer `mask` prima više oblika odjednom.
 - Primjer: `mapping(Point(19.26, 42.44))` vraća `{'type': 'Point', 'coordinates': (19.26, 42.44)}`.
-
+ 
 ## Izvori
-- *(dopuniti prije PDF-a)*
+- Shapely dokumentacija: https://shapely.readthedocs.io/en/stable/

@@ -58,4 +58,4 @@
 - Sa GeoPandasom nema direktnu vezu u kodu, ali se u praksi koriste zajedno: GeoPandas drži i priprema geometrije (CRS, provjera valjanosti), a Rasterio ih koristi za isjecanje.
 
 ## Izvori
-- *(dopuniti prije PDF-a)*
+- Rasterio dokumentacija: https://rasterio.readthedocs.io/en/stable/

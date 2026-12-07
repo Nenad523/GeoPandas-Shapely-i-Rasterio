@@ -18,11 +18,11 @@
 - Nudi gotove tipove: `Point`, `Polygon`, `MultiPolygon`, `LineString` i druge, sa provjerom ispravnosti (`is_valid`).
 
 ## 3. Najvažnije mogućnosti (4 do 5, uz kratak isječak)
-
+ 
 **Tipovi i osnovni oblici**
 - `Point(dužina, širina)`: prva koordinata je x (dužina), druga y (širina). Izvori često pišu obrnuto (širina pa dužina), pa treba paziti na redoslijed.
 - `box(lijevo, dolje, desno, gore)`: pravougaonik iz četiri broja (pravio sam okvir rastera).
-
+ 
 **Odnosi i operacije nad oblicima**
 - `intersection`: dio koji dva oblika dijele.
 - `geometrija.buffer(r)` vraća poligon svih tačaka na udaljenosti do `r` od geometrije. Poluprečnik je u jedinicama koordinatnog sistema, pa buffer treba praviti u metričkom CRS-u (npr. EPSG:32634), ne u stepenima. Krug je aproksimiran mnogouglom, pa je površina blago manja od π·r².
@@ -34,8 +34,14 @@
 - Tipovi oblika: Polygon (jedan komad) i MultiPolygon (više odvojenih komada, npr. Herceg Novi).
 
 ## 5. Prednosti i ograničenja
-- Jednostavan i čitljiv zapis geometrije, ali ne zna ništa o koordinatnom sistemu niti o obliku Zemlje — to je posao GeoPandasa.
-*(Dopuni iz dnevnika ako se pojavi još nešto.)*
+**Prednosti:**
+- Jednostavan i čitljiv zapis geometrije — složene operacije (buffer, presjek, razlika) se rade jednom naredbom.
+- Provjera ispravnosti oblika (`is_valid`) — otkriva probleme (npr. granica koja siječe samu sebe) prije nego što naprave tihu grešku.
+ 
+**Ograničenja:**
+- Ne zna koordinatni sistem: `buffer(5000)` u stepenima ne daje krug od 5 km, nego besmisleno veliku elipsu. CRS mora dodati GeoPandas.
+- Ne zna za atribute: ne može zapamtiti da je poligon "Podgorica" ili da ima šifru "MNE-001" — za to služi tabela (GeoPandas).
+- Operacije nad dva oblika (`difference`, `intersection`) ne provjeravaju da li su oblici u istom CRS-u — ako nisu, rezultat je pogrešan, bez upozorenja.
 
 ## 6. Odnos prema drugim bibliotekama
 

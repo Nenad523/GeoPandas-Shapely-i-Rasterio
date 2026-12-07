@@ -42,8 +42,15 @@
 - Otvorio sam GeoTIFF (WorldCover pločica, 36 000 × 36 000 ćelija, 92 152 214 bajtova).
 
 ## 5. Prednosti i ograničenja
+**Prednosti:**
+- Ne učitava sve ćelije pri otvaranju — efikasan rad sa velikim rasterima.
+- `mask` isječe i vrati rezultat jednim pozivom, uključujući novi `transform` za tačno pozicioniranje isječka.
+- `merge` spaja više pločica u jednu, uz zadati okvir da se ne učitava nepotreban dio.
+ 
+**Ograničenja:**
 - Rezolucija je data u stepenima (8,33e-05), pa ćelija nije 10 × 10 m. Na ovoj širini je oko 6,8 × 9,3 m. *(moj račun)*
 - Jedna pločica ne pokriva cijelu zemlju (Ulcinj 22,9%, Bar 94,5%), pa pokrivenost treba provjeriti prije računanja.
+- `mask` ne provjerava CRS — pretpostavlja da su oblici u istom sistemu kao raster. Ako nisu, ili javlja grešku ili tiho isječe pogrešno mjesto.
 - Instalacija zavisi od GDAL-a, pa je conda sigurniji izbor od pip-a.
 
 ## 6. Odnos prema drugim bibliotekama

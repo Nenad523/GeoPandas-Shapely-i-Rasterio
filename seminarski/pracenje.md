@@ -72,7 +72,7 @@ Pravilo: teorija objašnjava pojam i princip, primjer samo kaže "primijenio sam
 
 ## Faza 4: dokumentacija
 
-- [ ] izvori.md: dodati stranicu legende klasa WorldCover (ESA PUM dokument ili web stranica)
+- [x] izvori.md: dodati stranicu legende klasa WorldCover (ESA PUM dokument ili web stranica)
 - [ ] izvori.md, red #6: upisati tačan izvor koordinata centra Podgorice (Wikipedia članak ili OSM)
 - [ ] izvori.md: dodati redove za zvaničnu dokumentaciju tri biblioteke (Shapely, GeoPandas, Rasterio)
 - [ ] Ograničenja — skupiti na jedno mjesto (za PDF dio 4):

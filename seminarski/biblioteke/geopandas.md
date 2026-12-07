@@ -53,6 +53,6 @@
 ## 6. Odnos prema drugim bibliotekama
 - Oblike u tabeli čuva kao Shapely oblike; sa `box` iz Shapely-ja može da se presiječe cijela tabela odjednom.
 - Za isjecanje rastera (Rasterio) geometrije se izvlače iz GeoDataFrame-a/GeoSeries-a i prevode preko `mapping()` (vidi shapely.md i rasterio.md).
-
+ 
 ## Izvori
-- *(dopuniti prije PDF-a)*
+- GeoPandas dokumentacija: https://geopandas.org/en/stable/

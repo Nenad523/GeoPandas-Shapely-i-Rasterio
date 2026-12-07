@@ -17,20 +17,20 @@
 - `GeoSeries(lista, index=lista_naziva, crs=...)` omogućava imenovanje redova (npr. po poluprečniku).
 
 ## 3. Najvažnije mogućnosti (4 do 5, uz kratak isječak)
-
+ 
 **Učitavanje i osnovni podaci**
 - `read_file`: učitavanje granica u tabelu (23 reda, kolona `shapeName`).
 - `.crs`, `.total_bounds`: koordinatni sistem i okvir svih oblika zajedno.
 - `.iloc[0]` vraća element po poziciji (npr. samu geometriju iz GeoSeries-a).
 - `GeoSeries.bounds` vraća tabelu sa kolonama `minx`, `miny`, `maxx`, `maxy`: okvir svake geometrije.
-
+ 
 **Promjena koordinatnog sistema**
 - `.to_crs(...)` preračunava koordinate u drugi sistem i vraća novi objekat (original ostaje nepromijenjen).
-
+ 
 **Prostorni upiti i spajanja**
 - `.intersection` i `.area`: presjek svih oblika odjednom i površina.
 - `series.map(drugi_series)` povezuje tabelu sa geometrijom po nazivu (npr. po nazivu opštine) — praktično join po imenu.
-
+ 
 **Crtanje karata**
 - `GeoDataFrame.plot(column=...)` boji poligone prema koloni (koropletna karta); parametri `cmap`, `legend`, `legend_kwds`, `ax`.
 - `GeoDataFrame.boundary` vraća samo granice poligona (linije), koje se mogu nacrtati preko rastera.

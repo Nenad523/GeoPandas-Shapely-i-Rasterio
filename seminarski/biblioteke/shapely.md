@@ -5,7 +5,11 @@
 # Shapely
 
 ## 1. Čemu služi i koje probleme rješava
-*(Podsjetnik: sa čim radi i šta bi bilo teško bez nje)*
+- Biblioteka za rad sa pojedinačnim geometrijskim oblicima u Pythonu: tačka, linija, poligon.
+- Bez nje bi za svaku operaciju (površina poligona, presjek dva oblika, provjera da li se preklapaju) trebalo ručno pisati geometrijske formule.
+- Shapely daje gotove operacije (`buffer`, `intersection`, `difference`, `area`) koje se pozivaju jednom naredbom.
+- Ograničenje po dizajnu: radi samo sa koordinatama kao brojevima — ne zna šta ti brojevi znače (stepeni ili metri), niti zna za atribute (ime opštine, šifru klase). Za koordinatne sisteme služi GeoPandas, a za atribute tabela.
+- Zato je Shapely temelj: GeoPandas interno čuva oblike kao Shapely objekte, a Rasterio prima oblike preko Shapelyjeve `mapping()` funkcije.
 
 ## 2. Glavne karakteristike
 - Pojedinačni oblik ne zna svoj koordinatni sistem; to dodaje tek GeoSeries ili GeoDataFrame.

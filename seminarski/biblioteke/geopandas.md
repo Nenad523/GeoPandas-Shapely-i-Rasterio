@@ -37,10 +37,18 @@
 
 ## 4. Formati i tipovi podataka
 - Učitao sam GeoJSON; oblici su Polygon i MultiPolygon.
-
+ 
 ## 5. Prednosti i ograničenja
-- Površinu ne računati u stepenima, nego u metarskom sistemu (EPSG:32634).
-*(Dopuni iz dnevnika ako se pojavi još nešto, npr. o radu sa velikim skupovima podataka.)*
+**Prednosti:**
+- Učitavanje geoprostornih fajlova u jednom pozivu (`read_file`) — ne treba ručno parsirati format.
+- Prebacivanje CRS-a (`to_crs`) jednom naredbom na cijeloj tabeli; original ostaje nepromijenjen.
+- Karte direktno iz podataka (`plot(column=...)`) bez dodatne biblioteke za vizualizaciju.
+ 
+**Ograničenja:**
+- Površina i dužina u stepenima nemaju smisla — uvijek prebaciti u metarski sistem prije računanja.
+- Učitava sve podatke u memoriju — za vrlo velike skupove podataka može biti problem (u mom radu nije bio, jer su 23 poligona).
+- Ne radi direktno sa rasterima — za isjecanje rastera treba Rasterio, a GeoPandas samo priprema geometrije.
+ 
 
 ## 6. Odnos prema drugim bibliotekama
 - Oblike u tabeli čuva kao Shapely oblike; sa `box` iz Shapely-ja može da se presiječe cijela tabela odjednom.

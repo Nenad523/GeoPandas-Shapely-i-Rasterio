@@ -66,7 +66,7 @@ Pravilo: teorija objašnjava pojam i princip, primjer samo kaže "primijenio sam
 - [x] rasterio.md — dodati link na zvaničnu dokumentaciju (rasterio.readthedocs.io)
 
 ### 3E. Teorija
-- [ ] teorija.md, sekcija 1.3 "Python u GIS-u": zašto Python, šta rade tri biblioteke ukratko (1–2 rečenice svaka), kako kernel/okruženje rade, prelaz na dio 2
+- [x] teorija.md, sekcija 1.3 "Python u GIS-u": zašto Python, šta rade tri biblioteke ukratko (1–2 rečenice svaka), kako kernel/okruženje rade, prelaz na dio 2
 
 ---
 

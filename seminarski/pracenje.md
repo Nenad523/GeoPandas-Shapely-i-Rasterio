@@ -74,8 +74,8 @@ Pravilo: teorija objašnjava pojam i princip, primjer samo kaže "primijenio sam
 
 - [x] izvori.md: dodati stranicu legende klasa WorldCover (ESA PUM dokument ili web stranica)
 - [ ] izvori.md, red #6: upisati tačan izvor koordinata centra Podgorice (Wikipedia članak ili OSM)
-- [ ] izvori.md: dodati redove za zvaničnu dokumentaciju tri biblioteke (Shapely, GeoPandas, Rasterio)
-- [ ] Ograničenja — skupiti na jedno mjesto (za PDF dio 4):
+- [x] izvori.md: dodati redove za zvaničnu dokumentaciju tri biblioteke (Shapely, GeoPandas, Rasterio)
+- [x] Ograničenja — skupiti na jedno mjesto (za PDF dio 4):
   - granice iz 2017 (23 opštine, bez Tuzi i Zete)
   - udjeli računati samo za kopno (poligoni ne obuhvataju more)
   - ćelija nije tačno 10×10 m (raster u stepenima, na 42° N oko 6,8 × 9,3 m)

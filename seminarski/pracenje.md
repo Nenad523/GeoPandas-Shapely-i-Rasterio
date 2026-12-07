@@ -46,24 +46,24 @@ Cilj: dopuniti .md fajlove tako da su dovoljni kao izvor za pisanje PDF-a.
 Pravilo: teorija objašnjava pojam i princip, primjer samo kaže "primijenio sam to" — bez ponavljanja.
 
 ### 3A. Biblioteke — sekcija 1 "Čemu služi" (prazno u sve tri)
-- [ ] shapely.md — sekcija 1: čemu služi, koji problem rješava, šta bi bilo bez nje
-- [ ] geopandas.md — sekcija 1: čemu služi, šta dodaje Shapelyju
-- [ ] rasterio.md — sekcija 1: čemu služi, sa kojim podacima radi
+- [x] shapely.md — sekcija 1: čemu služi, koji problem rješava, šta bi bilo bez nje
+- [x] geopandas.md — sekcija 1: čemu služi, šta dodaje Shapelyju
+- [x] rasterio.md — sekcija 1: čemu služi, sa kojim podacima radi
 
 ### 3B. Biblioteke — sekcija 5 "Prednosti i ograničenja" (dopuniti iz dnevnika)
-- [ ] shapely.md — sekcija 5: dodati: ne zna CRS, ne zna atribute, ravan račun
-- [ ] geopandas.md — sekcija 5: dodati: površina u stepenima nema smisla, radi u memoriji
-- [ ] rasterio.md — sekcija 5: već ima 3 tačke, provjeriti da li treba još
+- [x] shapely.md — sekcija 5: dodati: ne zna CRS, ne zna atribute, ravan račun
+- [x] geopandas.md — sekcija 5: dodati: površina u stepenima nema smisla, radi u memoriji
+- [x] rasterio.md — sekcija 5: već ima 3 tačke, provjeriti da li treba još
 
 ### 3C. Biblioteke — sekcija 2 "Glavne karakteristike" (obogatiti gdje je tanko)
-- [ ] shapely.md — sekcija 2: sada 2 tačke, dodati bar jednu (npr. ravan račun, tipovi geometrija)
-- [ ] geopandas.md — sekcija 2: 3 tačke, ok — samo provjera
-- [ ] rasterio.md — sekcija 2: 2 tačke, ok — samo provjera
+- [x] shapely.md — sekcija 2: sada 2 tačke, dodati bar jednu (npr. ravan račun, tipovi geometrija)
+- [x] geopandas.md — sekcija 2: 3 tačke, ok — samo provjera
+- [x] rasterio.md — sekcija 2: 2 tačke, ok — samo provjera
 
 ### 3D. Biblioteke — izvori
-- [ ] shapely.md — dodati link na zvaničnu dokumentaciju (shapely.readthedocs.io)
-- [ ] geopandas.md — dodati link na zvaničnu dokumentaciju (geopandas.org)
-- [ ] rasterio.md — dodati link na zvaničnu dokumentaciju (rasterio.readthedocs.io)
+- [x] shapely.md — dodati link na zvaničnu dokumentaciju (shapely.readthedocs.io)
+- [x] geopandas.md — dodati link na zvaničnu dokumentaciju (geopandas.org)
+- [x] rasterio.md — dodati link na zvaničnu dokumentaciju (rasterio.readthedocs.io)
 
 ### 3E. Teorija
 - [ ] teorija.md, sekcija 1.3 "Python u GIS-u": zašto Python, šta rade tri biblioteke ukratko (1–2 rečenice svaka), kako kernel/okruženje rade, prelaz na dio 2

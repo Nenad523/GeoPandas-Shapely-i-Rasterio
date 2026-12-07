@@ -112,8 +112,21 @@ Opšte pravilo: **mjeri se u metričkom sistemu, a sječe se u sistemu rastera.*
 
 ---
 
-## 1.3 Python u GIS-u *(nije rađeno)*
-*(Podsjetnik: zašto Python, šta rade tri biblioteke ukratko, kako kernel/okruženje povezuju VS Code i izvršavanje koda, prelaz na dio 2)*
+## 1.3 Python u GIS-u
+
+### Zašto Python
+- Python je jedan od najčešće korišćenih jezika za obradu geoprostornih podataka, jer ima veliki broj biblioteka za taj posao i čitljivu sintaksu.
+- Za razliku od desktop GIS programa (npr. QGIS), Python omogućava automatizaciju: isti postupak se može ponoviti na bilo kojem skupu podataka bez ručnog kliktanja.
+
+### Tri biblioteke i kako se dopunjuju
+- **Shapely** radi sa pojedinačnim geometrijskim oblicima (tačka, poligon) i nudi operacije nad njima (presjek, razlika, buffer, površina). Ne zna za koordinatne sisteme ni za tabele.
+- **GeoPandas** spaja geometrije sa tabelom atributa u jednu strukturu (GeoDataFrame), dodaje koordinatni sistem i omogućava prebacivanje između sistema. Interno čuva oblike kao Shapely objekte.
+- **Rasterio** čita i obrađuje rasterske podatke (mreže ćelija). Oblike za isjecanje prima iz Shapelyja, a GeoPandas ih priprema (CRS, provjera).
+- Zajedno pokrivaju cijeli tok: učitavanje podataka → priprema geometrija → isjecanje rastera → analiza rezultata → vizualizacija.
+
+### Okruženje i kernel
+- Biblioteke se instaliraju u izolovano conda okruženje (`gis`), jer zavise od GDAL-a koji se teško instalira preko pip-a.
+- Kod se piše u Jupyter notebook-u unutar VS Code-a. Kernel je veza između editora i okruženja: kad se pokrene ćelija, kod se šalje u okruženje `gis`, tamo izvršava, a rezultat se vraća nazad u notebook.
 
 ---
 

@@ -11,6 +11,7 @@
 | 7 | Enciklopedija | Wikipedia contributors | Latitude — Length of a degree of latitude | https://en.wikipedia.org/wiki/Latitude | 22.11.2026 | CC BY-SA 4.0 | Potvrda: 1° širine ≈ 111 km | 1.2 |
 | 8 | Enciklopedija | Wikipedia contributors | Longitude — Length of a degree of longitude | https://en.wikipedia.org/wiki/Longitude | 22.11.2026 | CC BY-SA 4.0 | Potvrda formule: 1° dužine = 111 km × cos(širina) | 1.2 |
 | 9 | Dokumentacija | Shapely contributors | Shapely — documentation | https://shapely.readthedocs.io/en/stable/ | 07.12.2026 | BSD-3-Clause | Opis biblioteke, tipovi geometrija, operacije | 2.1 |
+| 10 | Dokumentacija | GeoPandas contributors | GeoPandas — documentation | https://geopandas.org/en/stable/ | 07.12.2026 | BSD-3-Clause | Opis biblioteke, GeoDataFrame, CRS, crtanje karata | 2.2 |
 
 ## Napomene
 - Red **#6** čeka dopunu: provjeriti da li su koordinate Trga nezavisnosti stvarno preuzete sa Wikipedije (i sa kog jezika/članka), ili je provjera rađena isključivo na OpenStreetMap-u — u tom slučaju red #6 treba prepraviti po uzoru na red #5 (OpenStreetMap, ODbL).
